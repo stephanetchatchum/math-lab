@@ -103,3 +103,45 @@ export function eliminationSteps(Ab: Mat): { M: Mat; note: string }[] {
   }
   return steps;
 }
+
+/**
+ * A matrix drawn as a grid of labelled cells (for elimination pictures).
+ * `colRole(j)` picks a colour per column; cells in scene units starting at (x0, y0) top-left.
+ */
+export function matrixCells(M: Mat, colRole: (j: number, i: number) => SceneItem['role'] | null, x0 = 0, y0 = 0, cell = 1): SceneItem[] {
+  const items: SceneItem[] = [];
+  M.forEach((row, i) =>
+    row.forEach((v, j) => {
+      const role = colRole(j, i);
+      const x = x0 + j * cell, y = y0 - (i + 1) * cell;
+      items.push({ kind: 'rect', x: x + 0.04, y: y + 0.04, w: cell - 0.08, h: cell - 0.08, role: role ?? 'muted', opacity: role ? 0.35 : 0.08 });
+      items.push({ kind: 'label', at: [x + cell / 2, y + cell / 2 - 0.12], text: tn(v), role: 'ink', anchor: 'middle', size: 16 });
+    }),
+  );
+  return items;
+}
+
+/** Reduced row echelon form (floats, tolerance), with pivot columns. */
+export function rref(A: Mat, tol = 1e-10): { R: Mat; pivots: number[] } {
+  const R = A.map((r) => r.slice());
+  const m = R.length, n = R[0].length;
+  const pivots: number[] = [];
+  let row = 0;
+  for (let col = 0; col < n && row < m; col++) {
+    let p = row;
+    for (let i = row + 1; i < m; i++) if (Math.abs(R[i][col]) > Math.abs(R[p][col])) p = i;
+    if (Math.abs(R[p][col]) < tol) continue;
+    [R[p], R[row]] = [R[row], R[p]];
+    const piv = R[row][col];
+    for (let j = 0; j < n; j++) R[row][j] /= piv;
+    for (let i = 0; i < m; i++) {
+      if (i === row) continue;
+      const f = R[i][col];
+      if (f !== 0) for (let j = 0; j < n; j++) R[i][j] -= f * R[row][j];
+    }
+    pivots.push(col);
+    row++;
+  }
+  for (const r of R) for (let j = 0; j < n; j++) if (Math.abs(r[j]) < tol) r[j] = 0;
+  return { R, pivots };
+}
