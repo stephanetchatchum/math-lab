@@ -142,7 +142,7 @@ test('Pages: formulas search, glossary, compare, settings themes and export', as
   const errs = watchErrors(page);
   await fresh(page);
   await page.goto('./#/formulas');
-  await page.getByLabel('Search formulas').fill('central');
+  await page.getByLabel('Search formulas').fill('Clairaut');
   await expect(page.locator('.formula')).toHaveCount(1);
   await page.screenshot({ path: `${SHOTS}/30-formulas.png` });
   await page.goto('./#/glossary#secant');

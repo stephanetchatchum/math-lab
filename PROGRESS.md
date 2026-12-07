@@ -1,12 +1,12 @@
 # Progress
 
-Resume here: **Milestone 2 (Course 0 Foundations) is done and pushed.** Next is **Milestone 3: Course 1 (Calculus)**. 1.1–1.10 are built (3D view: `src/ui/visual/Surface3D.tsx`); next is `calc-vectorcalc` (1.11), then the rest in order. Write each topic in `src/content/topics/calculus/`, following the Course 0 topics. After each topic: `npm run verify`, `npm run build`, `npx playwright test all-topics --project=desktop -g <id>`, and look at its frames with `TOPIC=<id> npx playwright test -c tests/review/pw.config.ts` (images in `screenshots/frames/`). Then commit and push.
+Resume here: **Milestone 3 (Course 1 Calculus, 11 topics) is done and pushed.** Next is **Milestone 4: Course 2 (Linear algebra)**, starting with `la-vectors` (2.1), then the rest in order; build a whole course per run. Write each topic in `src/content/topics/<course>/`, following the Calculus topics. For each topic run `scripts/check-topic.sh <id>` (fixes raw strings, type-checks, runs verify, builds, runs that topic's browser tests and captures its frames into `screenshots/frames/`); look at a few frames with `python3 scripts/montage.py out.png <frames…>`, then commit and push. 3D scenes: set `view3d` on a scene (see `calc-partials`); 2D level curves: the `contour` scene item.
 
 ## Milestones
 
 - [x] 1. Framework + sample topic (Calculus 1.2 The derivative)
 - [x] 2. Course 0 Foundations (6 topics, pushed 2026-11-23)
-- [ ] 3. Course 1 Calculus
+- [x] 3. Course 1 Calculus (11 topics, pushed 2026-12-07)
 - [ ] 4. Courses 2–3
 - [ ] 5. Courses 4–5
 - [ ] 6. Course 6 Numerical methods
