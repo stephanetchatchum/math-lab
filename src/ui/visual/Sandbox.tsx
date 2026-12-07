@@ -6,11 +6,21 @@ import { EqView } from '../blocks';
 import { SceneSvg } from './SceneSvg';
 
 export function initialState(def: SandboxDef): SandboxState {
-  return {
+  const st: SandboxState = {
     values: Object.fromEntries((def.sliders ?? []).map((s) => [s.id, s.log ? Math.pow(10, s.init) : s.init])),
     choices: Object.fromEntries((def.choices ?? []).map((c) => [c.id, c.init])),
     points: Object.fromEntries((def.points ?? []).map((p) => [p.id, p.init])),
   };
+  // starting positions obey the same rule as dragged ones (e.g. "stay on the curve")
+  for (const p of def.points ?? []) if (p.constrain) st.points[p.id] = p.constrain(p.init, st);
+  return st;
+}
+
+/** Re-apply point constraints after a choice changes (the curve may be different now). */
+function resnap(def: SandboxDef, st: SandboxState): SandboxState {
+  const points = { ...st.points };
+  for (const p of def.points ?? []) if (p.constrain) points[p.id] = p.constrain(points[p.id], { ...st, points });
+  return { ...st, points };
 }
 
 export function Sandbox({ def }: { def: SandboxDef }) {
@@ -64,7 +74,7 @@ export function Sandbox({ def }: { def: SandboxDef }) {
         {def.choices?.map((c) => (
           <div className="ctl" key={c.id}>
             <label htmlFor={`ch-${def.id}-${c.id}`}>{c.label}</label>
-            <select id={`ch-${def.id}-${c.id}`} className="btn" value={st.choices[c.id]} onChange={(e) => setSt((x) => ({ ...x, choices: { ...x.choices, [c.id]: e.target.value } }))}>
+            <select id={`ch-${def.id}-${c.id}`} className="btn" value={st.choices[c.id]} onChange={(e) => setSt((x) => resnap(def, { ...x, choices: { ...x.choices, [c.id]: e.target.value } }))}>
               {c.options.map((o) => (
                 <option key={o.value} value={o.value}>
                   {o.label}

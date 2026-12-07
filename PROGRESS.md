@@ -1,6 +1,6 @@
 # Progress
 
-Resume here: **Milestone 2 (Course 0 Foundations) is done and pushed.** Next is **Milestone 3: Course 1 (Calculus)**. `calc-limits` (1.1) and `calc-derivative` (1.2) are built; next is `calc-rules` (1.3, differentiation rules), then the rest in order. Write each topic in `src/content/topics/calculus/`, following the Course 0 topics. After each topic: `npm run verify`, `npm run build`, `npx playwright test all-topics --project=desktop -g <id>`, and look at its frames with `TOPIC=<id> npx playwright test -c tests/review/pw.config.ts` (images in `screenshots/frames/`). Then commit and push.
+Resume here: **Milestone 2 (Course 0 Foundations) is done and pushed.** Next is **Milestone 3: Course 1 (Calculus)**. 1.1–1.3 are built; next is `calc-applications` (1.4, applications of derivatives), then the rest in order. Write each topic in `src/content/topics/calculus/`, following the Course 0 topics. After each topic: `npm run verify`, `npm run build`, `npx playwright test all-topics --project=desktop -g <id>`, and look at its frames with `TOPIC=<id> npx playwright test -c tests/review/pw.config.ts` (images in `screenshots/frames/`). Then commit and push.
 
 ## Milestones
 
@@ -52,7 +52,7 @@ Resume here: **Milestone 2 (Course 0 Foundations) is done and pushed.** Next is 
 ### 1. Calculus
 - [x] `calc-limits` Limits and continuity
 - [x] `calc-derivative` The derivative — built in Milestone 1 (sample)
-- [ ] `calc-rules` Differentiation rules
+- [x] `calc-rules` Differentiation rules
 - [ ] `calc-calc-derivative` f-explog
 - [ ] `calc-applications` Applications of derivatives
 - [ ] `calc-integral` The integral
