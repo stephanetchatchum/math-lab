@@ -220,7 +220,7 @@ const topic: Topic = {
           title: 'Where this fits',
           blocks: [
             { type: 'p', text: 'Solving Ax = b asks: which input x does the transformation A send to b? It is the most common task in scientific computing; most simulations spend most of their time doing it.' },
-            { type: 'p', text: 'It needs matrices (2.2). It leads to rank and the four subspaces (2.5), determinants (2.4), least squares (2.6), and the numerical methods of 6.8–6.9.' },
+            { type: 'p', text: 'It needs matrices (2.2). It leads to rank and the four subspaces (2.5), determinants (2.4), least squares (2.6), and the numerical methods of 6.7–6.8.' },
             { type: 'note', kind: 'compsci', text: 'Implicit ODE solvers, finite-element codes, circuit simulators and optimisation methods all solve a linear system at every step.' },
           ],
         },
@@ -306,7 +306,7 @@ const topic: Topic = {
           title: 'Reduced echelon form and LU',
           blocks: [
             { type: 'p', text: 'Continuing elimination upward, and scaling pivots to 1, gives the reduced echelon form, from which solutions can be read directly. By hand it is convenient; on a computer, back substitution is cheaper.' },
-            { type: 'p', text: R`Recording the multipliers of elimination gives a factorisation {{A=LU|A equals L U}}: {{L|L}} lower triangular with the multipliers, {{U|U}} the echelon form. Once you have it, each new right-hand side costs only two triangular solves. Topic 6.8 builds it in full.` },
+            { type: 'p', text: R`Recording the multipliers of elimination gives a factorisation {{A=LU|A equals L U}}: {{L|L}} lower triangular with the multipliers, {{U|U}} the echelon form. Once you have it, each new right-hand side costs only two triangular solves. Topic 6.7 builds it in full.` },
           ],
         },
       ],
@@ -365,7 +365,7 @@ const topic: Topic = {
           id: 'compsci',
           title: 'In computational science',
           blocks: [
-            { type: 'p', text: 'Finite-element and finite-difference methods turn a PDE into a linear system with one unknown per grid point: millions of unknowns, solved with sparse elimination or iterative methods (6.9).' },
+            { type: 'p', text: 'Finite-element and finite-difference methods turn a PDE into a linear system with one unknown per grid point: millions of unknowns, solved with sparse elimination or iterative methods (6.8).' },
             { type: 'p', text: 'Circuit simulators (SPICE) write Kirchhoff’s laws as a linear system at every time step.' },
             { type: 'p', text: 'Newton’s method for nonlinear systems (6.3) solves a linear system with the Jacobian matrix at each iteration.' },
           ],
