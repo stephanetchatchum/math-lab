@@ -1,6 +1,6 @@
 # Progress
 
-Resume here: **Milestone 2 (Course 0 Foundations) is done and pushed.** Next is **Milestone 3: Course 1 (Calculus)**. 1.1–1.5 are built; next is `calc-techniques` (1.6, integration techniques), then the rest in order. Write each topic in `src/content/topics/calculus/`, following the Course 0 topics. After each topic: `npm run verify`, `npm run build`, `npx playwright test all-topics --project=desktop -g <id>`, and look at its frames with `TOPIC=<id> npx playwright test -c tests/review/pw.config.ts` (images in `screenshots/frames/`). Then commit and push.
+Resume here: **Milestone 2 (Course 0 Foundations) is done and pushed.** Next is **Milestone 3: Course 1 (Calculus)**. 1.1–1.6 are built; next is `calc-series` (1.7, sequences and series), then the rest in order. Write each topic in `src/content/topics/calculus/`, following the Course 0 topics. After each topic: `npm run verify`, `npm run build`, `npx playwright test all-topics --project=desktop -g <id>`, and look at its frames with `TOPIC=<id> npx playwright test -c tests/review/pw.config.ts` (images in `screenshots/frames/`). Then commit and push.
 
 ## Milestones
 
@@ -55,7 +55,7 @@ Resume here: **Milestone 2 (Course 0 Foundations) is done and pushed.** Next is 
 - [x] `calc-rules` Differentiation rules
 - [x] `calc-applications` Applications of derivatives
 - [x] `calc-integral` The integral
-- [ ] `calc-techniques` Integration techniques
+- [x] `calc-techniques` Integration techniques
 - [ ] `calc-series` Sequences and series
 - [ ] `calc-partials` Multivariable functions and partial derivatives
 - [ ] `calc-gradient` Gradient, directional derivatives, Hessian
