@@ -60,7 +60,7 @@ Resume here: **Milestone 2 (Course 0 Foundations) is done and pushed.** Next is 
 - [x] `calc-partials` Multivariable functions and partial derivatives
 - [x] `calc-gradient` Gradient, directional derivatives, Hessian
 - [x] `calc-multiple` Multiple integrals
-- [ ] `calc-vectorcalc` Vector calculus
+- [x] `calc-vectorcalc` Vector calculus
 
 ### 2. Linear algebra
 - [ ] `la-vectors` Vectors
