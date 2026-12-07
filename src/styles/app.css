@@ -410,6 +410,9 @@ canvas.sim { width: 100%; max-width: 720px; background: var(--panel); border-rad
 /* scene (SVG) */
 svg.scene .grid { stroke: var(--line); stroke-width: 1; opacity: 0.55; }
 svg.scene .axis { stroke: var(--ink-faint); stroke-width: 1.6; }
+svg.scene3d .floor3d { fill: var(--ink-faint); fill-opacity: 0.06; stroke: var(--ink-faint); stroke-opacity: 0.5; }
+svg.scene3d:active { cursor: grabbing; }
+svg.scene3d:focus-visible { outline: 3px solid var(--c-active); outline-offset: 2px; }
 svg.scene .tick { fill: var(--ink-faint); font-size: 12px; }
 svg.scene .axlabel { fill: var(--ink-dim); font-size: 13px; font-style: italic; }
 svg.scene .plabel { font-size: 15px; font-weight: 700; }

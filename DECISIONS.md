@@ -75,3 +75,7 @@ All of this is unit-tested against a mock that reproduces each quirk, and tested
 
 - **3D views** (surfaces, vector fields, orbits) are not built yet. They will be a small hand-rolled projection with drag-to-rotate, added with Calculus 1.8 (multivariable functions and partial derivatives).
 - The **cost / accuracy meter** exists as a reusable sandbox panel (`MeterData`). Course 6 will use it heavily.
+
+## 3D view (Course 1.8 on)
+
+A scene with `view3d` set is drawn by `src/ui/visual/Surface3D.tsx` instead of the 2D plotter. It is hand-rolled SVG: orthographic projection, quads sorted back to front (painter's algorithm), shading from the quad's slope. No WebGL and no library, so it works offline, prints, and is testable like the other SVG. Drag or arrow keys rotate; the camera survives frame changes, so you can turn an animation and then play it. Level curves (2D `contour` items and 3D `contours`) use marching squares in `src/content/geom3d.ts`. About 700 quads redraw comfortably on a phone; heavier surfaces should lower `n`.

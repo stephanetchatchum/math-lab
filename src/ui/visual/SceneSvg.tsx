@@ -1,6 +1,8 @@
 import { useRef, type PointerEvent as RPE, type ReactNode } from 'react';
 import type { Pt, Scene, SceneItem } from '../../content/types';
 import { colorVar } from '../../content/quantities';
+import { contourSegments } from '../../content/geom3d';
+import { Surface3D } from './Surface3D';
 
 export interface DragSpec {
   id: string;
@@ -43,7 +45,12 @@ export function makeMap(scene: Scene) {
 
 const clampY = (v: number, lo: number, hi: number) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : NaN);
 
-export function SceneSvg({
+/** Draws a scene: the 2D plotter, or the rotatable 3D view when `scene.view3d` is set. */
+export function SceneSvg(props: { scene: Scene; drag?: DragSpec[]; onDrag?: (id: string, p: Pt) => void; className?: string; testId?: string }) {
+  return props.scene.view3d ? <Surface3D scene={props.scene} testId={props.testId} /> : <SceneSvg2D {...props} />;
+}
+
+function SceneSvg2D({
   scene,
   drag,
   onDrag,
@@ -118,6 +125,13 @@ export function SceneSvg({
   const item = (it: SceneItem, k: number): ReactNode => {
     const col = colorVar(it.role);
     switch (it.kind) {
+      case 'contour': {
+        const d = it.levels
+          .flatMap((lev) => contourSegments(it.f, [x0, x1], [y0, y1], lev, it.n ?? 60))
+          .map(([a, b]) => `M${sx(a[0]).toFixed(1)},${sy(a[1]).toFixed(1)}L${sx(b[0]).toFixed(1)},${sy(b[1]).toFixed(1)}`)
+          .join('');
+        return <path key={k} d={d} stroke={col} strokeWidth={it.width ?? 1.6} fill="none" strokeLinecap="round" />;
+      }
       case 'fn': {
         const a = it.from ?? x0, b = it.to ?? x1;
         const n = it.samples ?? 240;

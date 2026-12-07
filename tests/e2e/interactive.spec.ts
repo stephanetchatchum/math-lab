@@ -213,3 +213,24 @@ test('A finished topic stays open: it reopens at step 1 and every step is reacha
   await expect(page.getByTestId('step-label')).toContainText(`step ${ids.indexOf('learn-2') + 1} of`);
   await expect(page.getByTestId('step-learn')).toBeVisible();
 });
+
+test('3D view: drag and arrow keys rotate the surface', async ({ page }) => {
+  const errs = watchErrors(page);
+  await fresh(page);
+  await page.goto('./#/topic/calc-partials/hook');
+  const v = page.getByTestId('surface3d').first();
+  await expect(v).toBeVisible();
+  const az0 = Number(await v.getAttribute('data-az'));
+  const box = (await v.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2 + 30, { steps: 6 });
+  await page.mouse.up();
+  const az1 = Number(await v.getAttribute('data-az'));
+  expect(Math.abs(az1 - az0)).toBeGreaterThan(30);
+  await v.focus();
+  await page.keyboard.press('ArrowLeft');
+  expect(Number(await v.getAttribute('data-az'))).toBe(az1 + 8);
+  await page.screenshot({ path: `${SHOTS}/40-3d-rotated.png` });
+  expect(errs).toEqual([]);
+});

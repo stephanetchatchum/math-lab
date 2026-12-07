@@ -37,7 +37,9 @@ export type SceneItem =
   | { kind: 'rect'; x: number; y: number; w: number; h: number; role?: Role | QuantityClass; opacity?: number }
   | { kind: 'area'; f: (x: number) => number; from: number; to: number; role?: Role | QuantityClass; opacity?: number }
   | { kind: 'label'; at: Pt; text: string; role?: Role | QuantityClass; size?: number; anchor?: 'start' | 'middle' | 'end'; hand?: boolean }
-  | { kind: 'brace'; a: Pt; b: Pt; text: string; role?: Role | QuantityClass };
+  | { kind: 'brace'; a: Pt; b: Pt; text: string; role?: Role | QuantityClass }
+  /** Level curves f(x, y) = c for each c in levels, over the whole scene. */
+  | { kind: 'contour'; f: (x: number, y: number) => number; levels: number[]; role?: Role | QuantityClass; width?: number; n?: number };
 
 export interface Scene {
   x: [number, number];
@@ -53,6 +55,34 @@ export interface Scene {
   items: SceneItem[];
   /** Text alternative (accessibility). */
   alt: string;
+  /** If set, draw a rotatable 3D view instead: x and y above are the domain, items are ignored. */
+  view3d?: View3D;
+}
+
+// ---------------------------------------------------------------- 3D views
+
+export type P3 = [number, number, number];
+
+export type Item3D =
+  /** z = f(x, y) over the scene's x and y ranges (or a sub-rectangle), as shaded quads. */
+  | { kind: 'surface'; f: (x: number, y: number) => number; role?: Role | QuantityClass; n?: number; opacity?: number; x?: [number, number]; y?: [number, number] }
+  | { kind: 'curve'; points: P3[]; role?: Role | QuantityClass; width?: number; dash?: boolean }
+  | { kind: 'point'; at: P3; role?: Role | QuantityClass; label?: string; r?: number }
+  | { kind: 'arrow'; from: P3; to: P3; role?: Role | QuantityClass; width?: number; label?: string }
+  /** A flat quadrilateral, e.g. a tangent plane patch. */
+  | { kind: 'quad'; corners: [P3, P3, P3, P3]; role?: Role | QuantityClass; opacity?: number }
+  /** Level curves of f drawn on the floor of the box (z = z range minimum). */
+  | { kind: 'contours'; f: (x: number, y: number) => number; levels: number[]; role?: Role | QuantityClass; onSurface?: boolean };
+
+export interface View3D {
+  z: [number, number];
+  /** Initial camera angles in degrees (default azimuth −55, elevation 28). */
+  azimuth?: number;
+  elevation?: number;
+  xLabel?: string;
+  yLabel?: string;
+  zLabel?: string;
+  items: Item3D[];
 }
 
 /** Quantity colour classes, see quantities.ts */

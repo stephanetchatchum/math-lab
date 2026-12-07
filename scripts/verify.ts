@@ -21,6 +21,7 @@ import { pathToFileURL } from 'node:url';
 import katex from 'katex';
 import { COURSES, ALL_TOPIC_META, META_BY_ID } from '../src/content/curriculum';
 import { depths } from '../src/content/graph';
+import { contourSegments } from '../src/content/geom3d';
 import { CORE_GLOSSARY } from '../src/content/glossary';
 import { KATEX_MACROS } from '../src/content/quantities';
 import { parseRich, visibleLength } from '../src/content/richtext';
@@ -87,11 +88,36 @@ function finite(v: number) {
   return typeof v === 'number' && Number.isFinite(v);
 }
 /** `lenient`: sandbox states may legitimately put a curve outside its domain. */
+function view3d(sc: Scene, where: string, lenient: boolean) {
+  const v = sc.view3d!;
+  ok(finite(v.z[0]) && finite(v.z[1]) && v.z[0] < v.z[1], `${where}: bad z range`);
+  v.items.forEach((it, i) => {
+    const w = `${where} 3d item ${i} (${it.kind})`;
+    const pts: number[] = [];
+    switch (it.kind) {
+      case 'surface': {
+        const xr = it.x ?? sc.x, yr = it.y ?? sc.y;
+        let good = 0;
+        for (let a = 0; a <= 10; a++) for (let b = 0; b <= 10; b++) if (finite(it.f(xr[0] + ((xr[1] - xr[0]) * a) / 10, yr[0] + ((yr[1] - yr[0]) * b) / 10))) good++;
+        ok(lenient || good >= 60, `${w}: surface is not finite on its domain`);
+        break;
+      }
+      case 'contours': pts.push(...it.levels); break;
+      case 'curve': it.points.forEach((p) => pts.push(...p)); ok(it.points.length >= 2, `${w}: curve needs 2 points`); break;
+      case 'point': pts.push(...it.at); break;
+      case 'arrow': pts.push(...it.from, ...it.to); break;
+      case 'quad': it.corners.forEach((p) => pts.push(...p)); break;
+    }
+    ok(pts.every(finite), `${w}: non-finite coordinate`);
+  });
+}
+
 function scene(sc: Scene, where: string, lenient = false) {
   if (!ok(sc && Array.isArray(sc.items), `${where}: no scene`)) return;
   ok(finite(sc.x[0]) && finite(sc.x[1]) && sc.x[0] < sc.x[1], `${where}: bad x range`);
   ok(finite(sc.y[0]) && finite(sc.y[1]) && sc.y[0] < sc.y[1], `${where}: bad y range`);
   ok(sc.alt && sc.alt.length > 10, `${where}: scene needs alt text`);
+  if (sc.view3d) view3d(sc, where, lenient);
   sc.items.forEach((it: SceneItem, i) => {
     const w = `${where} item ${i} (${it.kind})`;
     const pts: number[] = [];
@@ -113,6 +139,12 @@ function scene(sc: Scene, where: string, lenient = false) {
       case 'area': pts.push(it.from, it.to); break;
       case 'label': pts.push(...it.at); ok(it.text.length > 0, `${w}: empty label`); break;
       case 'brace': pts.push(...it.a, ...it.b); break;
+      case 'contour': {
+        pts.push(...it.levels);
+        const segs = it.levels.reduce((n, lev) => n + contourSegments(it.f, sc.x, sc.y, lev, 30).length, 0);
+        ok(lenient || segs > 0, `${w}: no level curve is visible`);
+        break;
+      }
     }
     ok(pts.every(finite), `${w}: non-finite coordinate`);
   });
