@@ -4,9 +4,11 @@
  * and scripts/checks/derivative.py).
  */
 import type { AnimationDef, Frame, MeterData, Pt, SandboxDef, Scene, SceneItem, SimDef, Topic } from '../../types';
-import { anim, fmt, frame, range, scene } from '../../lib';
+import { anim, fmt, frame, range, sayNum, scene } from '../../lib';
 
 const R = String.raw;
+
+const sup = (k: number) => String(k).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
 
 // ------------------------------------------------------------------ shared maths
 
@@ -104,7 +106,7 @@ function buildDerivative(): AnimationDef {
             ? 'At x = 3.14 the curve falls as steeply as it ever does: slope −1.'
             : k === xs.length - 1
               ? 'Join the orange points: the slope of sine x traces out cos x. That curve is the derivative function.'
-              : `At x = ${fmt(x0, 3)} the slope is ${fmt(s, 2)}.`;
+              : `At x = ${fmt(x0, 3)} the slope is ${fmt(Math.abs(s) < 1e-9 ? 0 : s, 2)}.`;
     return frame(scene([0, 2 * Math.PI], [-1.4, 1.4], items, `Sine curve with its tangent at x equals ${fmt(x0, 3)}; orange points mark slopes found so far.`), cap);
   });
   return anim('build-derivative', 'The derivative is a function', frames);
@@ -130,14 +132,14 @@ function errorReveal(): AnimationDef {
     if (i === data.length - 1) items.push({ kind: 'vline', x: Math.log10(best.h), role: 'done', label: 'best h' });
     const cap =
       i === 0
-        ? `h = 10⁻¹: error ${fmt(d.err)}. Moving left means a smaller step.`
+        ? `h = 10⁻¹: error ${sayNum(d.err)}. Moving left means a smaller step.`
         : d.k <= 6
-          ? `h = 10⁻${d.k}: error ${fmt(d.err)}. Ten times smaller step, ten times smaller error: truncation error falls like h.`
+          ? `h = 10⁻${sup(d.k)}: error ${sayNum(d.err)}. Ten times smaller step, ten times smaller error: truncation error falls like h.`
           : d.k === 8
-            ? `h = 10⁻⁸: error ${fmt(d.err)}, the smallest we will get.`
+            ? `h = 10⁻⁸: error ${sayNum(d.err)}, the smallest we will get.`
             : d.k < 15
-              ? `h = 10⁻${d.k}: error ${fmt(d.err)}. Now rounding error, which grows like 1 over h, takes over.`
-              : `h = 10⁻¹⁵: error ${fmt(d.err)}, worse than h = 0.1. Shrinking the step past about 10⁻⁸ only makes things worse.`;
+              ? `h = 10⁻${sup(d.k)}: error ${sayNum(d.err)}. Now rounding error, which grows like 1 over h, takes over.`
+              : `h = 10⁻¹⁵: error ${sayNum(d.err)}, worse than h = 0.1. Shrinking the step past about 10⁻⁸ only makes things worse.`;
     return frame(
       scene([-16, 0], [-10, 0], items, `Log-log plot of forward-difference error against step size for sine at 1. ${i + 1} points shown.`, {
         logTicks: { x: true, y: true },

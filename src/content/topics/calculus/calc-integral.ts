@@ -2,7 +2,7 @@
  * Calculus 1.5 — The integral.
  */
 import type { AnimationDef, Pt, Readout, SandboxDef, Scene, SceneItem, Topic } from '../../types';
-import { anim, fmt, frame, scene } from '../../lib';
+import { anim, fmt, frame, sayNum, scene } from '../../lib';
 
 const R = String.raw;
 
@@ -46,7 +46,7 @@ function refineAnim(): AnimationDef {
         scene([-0.1, 2.15], [-0.3, 4.3], [...items, { kind: 'fn', f, from: 0, to: 2.1, role: 'q-f', width: 3 }], `Midpoint rectangles, ${n} of them, under y equals x squared from 0 to 2.`),
         n === 2
           ? 'Two rectangles, each as tall as the curve at its midpoint. Their total area is a rough guess for the area under the curve.'
-          : `${n} rectangles: total ${fmt(sum, 6)}. The exact area is 8 thirds, about 2.66667, so the error is ${fmt(exact - sum, 3)}.${n === 32 ? ' The limit as the rectangles get thinner is the integral.' : ''}`,
+          : `${n} rectangles: total ${fmt(sum, 6)}. The exact area is 8 thirds, about 2.66667, so the error is ${sayNum(exact - sum, 3)}.${n === 32 ? ' The limit as the rectangles get thinner is the integral.' : ''}`,
         { tex: R`M_{${n}}=${fmt(sum, 6)}`, say: `the midpoint sum with ${n} rectangles is ${fmt(sum, 6)}` },
       );
     }),
@@ -118,8 +118,8 @@ function errorReveal(): AnimationDef {
           { kind: 'point', at: [Math.log10(n), Math.log10(errM[k])], role: 'result', r: 5, label: 'midpoint', labelDir: 'sw' },
         ], `Log-log plot of error against n for the left and midpoint rules, up to n equals ${n}.`, { logTicks: { x: true, y: true }, xLabel: 'n', yLabel: 'error' }),
         k === 0
-          ? `n equals 2: left error ${fmt(errL[0], 3)}, midpoint error ${fmt(errM[0], 3)}.`
-          : `n equals ${n}: left error ${fmt(errL[k], 3)}, midpoint error ${fmt(errM[k], 3)}. Doubling n halved the left error but divided the midpoint error by ${fmt(errM[k - 1] / errM[k], 3)}.`,
+          ? `n equals 2: left error ${sayNum(errL[0], 3)}, midpoint error ${sayNum(errM[0], 3)}.`
+          : `n equals ${n}: left error ${sayNum(errL[k], 3)}, midpoint error ${sayNum(errM[k], 3)}. Doubling n halved the left error but divided the midpoint error by ${fmt(errM[k - 1] / errM[k], 3)}.`,
       ),
     ),
   );

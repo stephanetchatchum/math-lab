@@ -256,6 +256,7 @@ function animation(a: { id: string; frames: { scene: Scene; caption: string; eq?
     scene(f.scene, w);
     ok(f.caption.trim().length > 0, `${w}: empty caption`);
     ok(!/[\\{}$]/.test(f.caption), `${w}: caption contains TeX: “${f.caption}”`);
+    ok(!/×10\^/.test(f.caption), `${w}: caption has a raw exponent (use sayNum): “${f.caption}”`);
     if (f.eq) eq(f.eq, w);
   });
 }

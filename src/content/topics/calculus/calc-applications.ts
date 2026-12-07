@@ -2,7 +2,7 @@
  * Calculus 1.4 — Applications of derivatives.
  */
 import type { AnimationDef, Pt, Readout, SandboxDef, Scene, SceneItem, Topic } from '../../types';
-import { anim, fmt, frame, scene } from '../../lib';
+import { anim, fmt, frame, sayNum, scene } from '../../lib';
 
 const R = String.raw;
 
@@ -81,7 +81,7 @@ function newtonAnim(): AnimationDef {
         ], `Newton step from x equals ${x}: the tangent crosses the axis at ${nx.toPrecision(8)}.`),
         k === 0
           ? `Start at x 0 equals 1. The tangent there crosses the axis at 1.5: a better guess for the root, root 2.`
-          : `From ${x.toPrecision(8)}, the tangent lands at ${nx.toPrecision(10)}. The error went from ${fmt(Math.abs(x - Math.SQRT2), 2)} to ${fmt(Math.abs(nx - Math.SQRT2), 2)}: roughly squared.`,
+          : `From ${x.toPrecision(8)}, the tangent lands at ${nx.toPrecision(10)}. The error went from ${sayNum(Math.abs(x - Math.SQRT2), 2)} to ${sayNum(Math.abs(nx - Math.SQRT2), 2)}: roughly squared.`,
         { tex: R`x_{${k + 1}}=x_${k}-\frac{f(x_${k})}{f'(x_${k})}=${nx.toPrecision(8)}`, say: `x ${k + 1} equals x ${k} minus f over f prime, which is ${nx.toPrecision(8)}` },
       );
     }),
@@ -100,7 +100,7 @@ function newtonReveal(): AnimationDef {
           { kind: 'polyline', points: errs.slice(0, k + 1).map((e, i) => [i, Math.log10(e)] as Pt), role: 'result', width: 2.5 },
           ...errs.slice(0, k + 1).map((e, i) => ({ kind: 'point' as const, at: [i, Math.log10(e)] as Pt, role: 'result' as const, r: 5 })),
         ], `Log of the error of Newton's method after ${k} steps.`, { logTicks: { y: true }, xLabel: 'step', yLabel: 'error' }),
-        k === 0 ? 'Start: x equals 1, error about 0.41.' : `Step ${k}: x equals ${xs[k].toPrecision(15)}, error ${fmt(errs[k], 2)}. ${k >= 2 ? 'The number of correct digits roughly doubles each step.' : ''}`,
+        k === 0 ? 'Start: x equals 1, error about 0.41.' : `Step ${k}: x equals ${xs[k].toPrecision(15)}, error ${sayNum(errs[k], 2)}. ${k >= 2 ? 'The number of correct digits roughly doubles each step.' : ''}`,
       ),
     ),
   );

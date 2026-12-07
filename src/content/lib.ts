@@ -14,6 +14,21 @@ export const fmt = (v: number, sig = 3) => {
   return String(+v.toPrecision(sig));
 };
 
+/** Number for speech and captions: small/large values as "1.96 times 10 to the minus 4". */
+export const sayNum = (v: number, sig = 3) => {
+  if (!Number.isFinite(v) || v === 0 || (Math.abs(v) >= 1e-3 && Math.abs(v) < 1e5)) return fmt(v, sig);
+  const [m, e] = v.toExponential(sig - 1).split('e');
+  const ex = Number(e);
+  return `${m} times 10 to the ${ex < 0 ? 'minus ' : ''}${Math.abs(ex)}`;
+};
+
+/** Number for TeX: small/large values as 1.96\times10^{-4}. */
+export const texNum = (v: number, sig = 3) => {
+  if (!Number.isFinite(v) || v === 0 || (Math.abs(v) >= 1e-3 && Math.abs(v) < 1e5)) return fmt(v, sig);
+  const [m, e] = v.toExponential(sig - 1).split('e');
+  return `${m}\\times10^{${Number(e)}}`;
+};
+
 export function scene(x: [number, number], y: [number, number], items: SceneItem[], alt: string, extra: Partial<Scene> = {}): Scene {
   return { x, y, items, alt, ...extra };
 }
