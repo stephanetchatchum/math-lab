@@ -70,7 +70,7 @@ export type Item3D =
   | { kind: 'point'; at: P3; role?: Role | QuantityClass; label?: string; r?: number }
   | { kind: 'arrow'; from: P3; to: P3; role?: Role | QuantityClass; width?: number; label?: string }
   /** A flat quadrilateral, e.g. a tangent plane patch. */
-  | { kind: 'quad'; corners: [P3, P3, P3, P3]; role?: Role | QuantityClass; opacity?: number }
+  | { kind: 'quad'; corners: [P3, P3, P3, P3]; role?: Role | QuantityClass; opacity?: number; /** 0–1: darken the face, for solid shading */ dark?: number; /** dark outline, for solid blocks */ solid?: boolean }
   /** Level curves of f drawn on the floor of the box (z = z range minimum). */
   | { kind: 'contours'; f: (x: number, y: number) => number; levels: number[]; role?: Role | QuantityClass; onSurface?: boolean };
 

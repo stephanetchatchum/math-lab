@@ -18,10 +18,11 @@ export function Surface3D({ scene, testId }: { scene: Scene; testId?: string }) 
   const [cam, setCam] = useState({ az: v.azimuth ?? -55, el: v.elevation ?? 28 });
   const drag = useRef<{ x: number; y: number; az: number; el: number } | null>(null);
   const proj = makeProjector(scene.x, scene.y, v.z, cam);
-  const scale = Math.min(W, H) * 0.36;
+  // fits the whole box at any angle (box half-diagonal is at most √(1 + 1 + 0.75²) ≈ 1.6)
+  const scale = (Math.min(W, H - 20) / 2 / 1.6) * 0.97;
   const S = (p: P3) => {
     const q = proj(p);
-    return { x: W / 2 + q.sx * scale, y: H / 2 - q.sy * scale + 10, d: q.depth };
+    return { x: W / 2 + q.sx * scale, y: (H - 20) / 2 - q.sy * scale + 4, d: q.depth };
   };
   const [x0, x1] = scene.x;
   const [y0, y1] = scene.y;
@@ -118,7 +119,15 @@ export function Surface3D({ scene, testId }: { scene: Scene; testId?: string }) 
         const P = it.corners.map(S);
         prims.push({
           depth: P.reduce((s, p) => s + p.d, 0) / 4 - 0.01,
-          node: (key) => <polygon key={key} points={P.map((p) => `${p.x},${p.y}`).join(' ')} fill={col} fillOpacity={it.opacity ?? 0.45} stroke={col} strokeWidth={1.5} />,
+          node: (key) => {
+            const pts = P.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            return (
+              <g key={key}>
+                <polygon points={pts} fill={col} fillOpacity={it.opacity ?? 0.45} stroke={it.solid ? 'var(--shadow)' : col} strokeOpacity={0.9} strokeWidth={1} strokeLinejoin="round" />
+                {it.dark ? <polygon points={pts} fill="#000" fillOpacity={it.dark} stroke="none" /> : null}
+              </g>
+            );
+          },
         });
         break;
       }
