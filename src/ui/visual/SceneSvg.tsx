@@ -226,7 +226,7 @@ function SceneSvg2D({
         );
       case 'rect': {
         const xa = sx(it.x), xb = sx(it.x + it.w), ya = sy(it.y), yb = sy(it.y + it.h);
-        return <rect key={k} x={Math.min(xa, xb)} y={Math.min(ya, yb)} width={Math.abs(xb - xa)} height={Math.abs(yb - ya)} fill={col} fillOpacity={it.opacity ?? 0.25} stroke={col} strokeWidth={1.5} />;
+        return <rect key={k} x={Math.min(xa, xb)} y={Math.min(ya, yb)} width={Math.abs(xb - xa)} height={Math.abs(yb - ya)} fill={col} fillOpacity={it.opacity ?? 0.25} stroke={it.stroke === false ? 'none' : col} strokeWidth={1.5} />;
       }
       case 'area': {
         const n = 120;

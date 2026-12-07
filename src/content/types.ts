@@ -34,7 +34,7 @@ export type SceneItem =
   | { kind: 'line'; through: Pt; slope: number; role?: Role | QuantityClass; width?: number; dash?: boolean }
   | { kind: 'vline'; x: number; role?: Role | QuantityClass; dash?: boolean; label?: string }
   | { kind: 'hline'; y: number; role?: Role | QuantityClass; dash?: boolean; label?: string }
-  | { kind: 'rect'; x: number; y: number; w: number; h: number; role?: Role | QuantityClass; opacity?: number }
+  | { kind: 'rect'; x: number; y: number; w: number; h: number; role?: Role | QuantityClass; opacity?: number; stroke?: boolean }
   | { kind: 'area'; f: (x: number) => number; from: number; to: number; role?: Role | QuantityClass; opacity?: number }
   | { kind: 'label'; at: Pt; text: string; role?: Role | QuantityClass; size?: number; anchor?: 'start' | 'middle' | 'end'; hand?: boolean }
   | { kind: 'brace'; a: Pt; b: Pt; text: string; role?: Role | QuantityClass }

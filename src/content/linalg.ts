@@ -145,3 +145,56 @@ export function rref(A: Mat, tol = 1e-10): { R: Mat; pivots: number[] } {
   for (const r of R) for (let j = 0; j < n; j++) if (Math.abs(r[j]) < tol) r[j] = 0;
   return { R, pivots };
 }
+
+/** Symmetric eigen-decomposition by cyclic Jacobi rotations (small matrices only). Returns eigenvalues (descending) and eigenvectors as columns. */
+export function jacobiEig(S: Mat, sweeps = 60): { vals: number[]; vecs: Mat } {
+  const n = S.length;
+  const A = S.map((r) => r.slice());
+  const V: Mat = A.map((_, i) => A.map((__, j) => (i === j ? 1 : 0)));
+  for (let sweep = 0; sweep < sweeps; sweep++) {
+    let off = 0;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += A[p][q] * A[p][q];
+    if (off < 1e-22) break;
+    for (let p = 0; p < n; p++)
+      for (let q = p + 1; q < n; q++) {
+        if (Math.abs(A[p][q]) < 1e-300) continue;
+        const theta = (A[q][q] - A[p][p]) / (2 * A[p][q]);
+        const t = Math.sign(theta || 1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+        const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) {
+          const akp = A[k][p], akq = A[k][q];
+          A[k][p] = c * akp - s * akq;
+          A[k][q] = s * akp + c * akq;
+        }
+        for (let k = 0; k < n; k++) {
+          const apk = A[p][k], aqk = A[q][k];
+          A[p][k] = c * apk - s * aqk;
+          A[q][k] = s * apk + c * aqk;
+        }
+        for (let k = 0; k < n; k++) {
+          const vkp = V[k][p], vkq = V[k][q];
+          V[k][p] = c * vkp - s * vkq;
+          V[k][q] = s * vkp + c * vkq;
+        }
+      }
+  }
+  const order = A.map((r, i) => [r[i], i]).sort((a, b) => b[0] - a[0]);
+  return { vals: order.map(([v]) => v), vecs: V.map((row) => order.map(([, i]) => row[i])) };
+}
+
+/** Thin SVD via the eigen-decomposition of AᵀA (fine for small, well-scaled matrices used in pictures). */
+export function svdSmall(A: Mat): { U: Mat; s: number[]; V: Mat } {
+  const { vals, vecs } = jacobiEig(matmul(transpose(A), A));
+  const s = vals.map((v) => Math.sqrt(Math.max(0, v)));
+  const AV = matmul(A, vecs);
+  const U = AV.map((row) => row.map((v, j) => (s[j] > 1e-12 ? v / s[j] : 0)));
+  return { U, s, V: vecs };
+}
+
+/** Best rank-k approximation from an SVD. */
+export function lowRank(svd: { U: Mat; s: number[]; V: Mat }, k: number): Mat {
+  const m = svd.U.length, n = svd.V.length;
+  const out: Mat = Array.from({ length: m }, () => new Array(n).fill(0));
+  for (let r = 0; r < k; r++) for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) out[i][j] += svd.s[r] * svd.U[i][r] * svd.V[j][r];
+  return out;
+}
