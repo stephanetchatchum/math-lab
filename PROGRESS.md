@@ -75,12 +75,12 @@ Resume here: **Courses 0–2 are done and pushed** (Foundations, Calculus, Linea
 - [x] `la-computation` Linear algebra in computation
 
 ### 3. Differential equations
-- [ ] `de-intro` What a differential equation is
-- [ ] `de-first` First-order ODEs
-- [ ] `de-second` Second-order linear ODEs
-- [ ] `de-systems` Systems of ODEs and phase portraits
-- [ ] `de-nonlinear` Nonlinear dynamics
-- [ ] `de-pdeintro` Introduction to PDEs
+- [x] `de-intro` What a differential equation is
+- [x] `de-first` First-order ODEs
+- [x] `de-second` Second-order linear ODEs
+- [x] `de-systems` Systems of ODEs and phase portraits
+- [x] `de-nonlinear` Nonlinear dynamics
+- [x] `de-pdeintro` Introduction to PDEs
 - [ ] `de-heat` The heat equation
 - [ ] `de-wave` The wave equation
 - [ ] `de-laplace` Laplace and Poisson equations
