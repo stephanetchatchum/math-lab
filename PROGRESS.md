@@ -1,13 +1,13 @@
 # Progress
 
-Resume here: **Milestone 3 (Course 1 Calculus, 11 topics) is done and pushed.** Next is **Milestone 4: Course 2 (Linear algebra)**, starting with `la-vectors` (2.1), then the rest in order; build a whole course per run. Write each topic in `src/content/topics/<course>/`, following the Calculus topics. For each topic run `scripts/check-topic.sh <id>` (fixes raw strings, type-checks, runs verify, builds, runs that topic's browser tests and captures its frames into `screenshots/frames/`); look at a few frames with `python3 scripts/montage.py out.png <frames…>`, then commit and push. 3D scenes: set `view3d` on a scene (see `calc-partials`); 2D level curves: the `contour` scene item.
+Resume here: **Courses 0–2 are done and pushed** (Foundations, Calculus, Linear algebra). Next is **Course 3** (the rest of Milestone 4), then Courses 4–5; build a whole course per run. Write each topic in `src/content/topics/<course>/`, following the existing topics. For each topic run `scripts/check-topic.sh <id>` (fixes raw strings, type-checks, runs verify, builds, runs that topic's browser tests and captures its frames into `screenshots/frames/`); look at a few frames with `python3 scripts/montage.py out.png <frames…>`, then commit and push. Helpers: `src/content/lib.ts` (scenes, `sayNum`/`texNum` for small numbers), `src/content/linalg.ts` (grids, matrix TeX, rref, small SVD), 3D scenes via `view3d` (see `calc-partials`), 2D level curves via the `contour` item, pixel images via stroke-less rects (see `la-svd`). Cross-references use the topic numbers in `curriculum.ts`.
 
 ## Milestones
 
 - [x] 1. Framework + sample topic (Calculus 1.2 The derivative)
 - [x] 2. Course 0 Foundations (6 topics, pushed 2026-11-23)
 - [x] 3. Course 1 Calculus (11 topics, pushed 2026-12-07)
-- [ ] 4. Courses 2–3
+- [ ] 4. Courses 2–3 (Course 2 Linear algebra done, 10 topics, pushed 2026-12-08)
 - [ ] 5. Courses 4–5
 - [ ] 6. Course 6 Numerical methods
 - [ ] 7. Course 7 Physics (two halves)
@@ -63,16 +63,16 @@ Resume here: **Milestone 3 (Course 1 Calculus, 11 topics) is done and pushed.** 
 - [x] `calc-vectorcalc` Vector calculus
 
 ### 2. Linear algebra
-- [ ] `la-vectors` Vectors
-- [ ] `la-transformations` Matrices as transformations
-- [ ] `la-systems` Solving linear systems
-- [ ] `la-determinants` Determinants
-- [ ] `la-spaces` Vector spaces and the four subspaces
-- [ ] `la-orthogonality` Orthogonality
-- [ ] `la-eigen` Eigenvalues and eigenvectors
-- [ ] `la-symmetric` Symmetric and positive definite matrices
-- [ ] `la-svd` Singular value decomposition
-- [ ] `la-computation` Linear algebra in computation
+- [x] `la-vectors` Vectors
+- [x] `la-transformations` Matrices as transformations
+- [x] `la-systems` Solving linear systems
+- [x] `la-determinants` Determinants
+- [x] `la-spaces` Vector spaces and the four subspaces
+- [x] `la-orthogonality` Orthogonality
+- [x] `la-eigen` Eigenvalues and eigenvectors
+- [x] `la-symmetric` Symmetric and positive definite matrices
+- [x] `la-svd` Singular value decomposition
+- [x] `la-computation` Linear algebra in computation
 
 ### 3. Differential equations
 - [ ] `de-intro` What a differential equation is
