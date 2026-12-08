@@ -232,7 +232,7 @@ const topic: Topic = {
           title: 'Where this fits',
           blocks: [
             { type: 'p', text: 'The derivative answers "how fast is it changing?". The integral answers the reverse question: "given how fast it changes, how much has built up?" Distance from speed, total rainfall from rainfall rate, energy from power.' },
-            { type: 'p', text: 'It needs the derivative (1.2). It leads to integration techniques (1.6), multiple integrals (1.10), differential equations (Course 5), probability densities (Course 4) and numerical quadrature (6.6).' },
+            { type: 'p', text: 'It needs the derivative (1.2). It leads to integration techniques (1.6), multiple integrals (1.10), differential equations (Course 3), probability densities (Course 4) and numerical quadrature (6.6).' },
             { type: 'note', kind: 'compsci', text: 'Every simulation that steps forward in time is accumulating rates: a time-stepping ODE solver is a running integral. The Riemann sums here are the first, simplest such methods.' },
           ],
         },

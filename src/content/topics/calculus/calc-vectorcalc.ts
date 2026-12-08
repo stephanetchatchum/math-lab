@@ -262,7 +262,7 @@ const topic: Topic = {
           title: 'Where this fits',
           blocks: [
             { type: 'p', text: 'Gradients (1.9) turned a scalar function into a vector field. Now vector fields are the main object: velocities of fluids, forces, electric and magnetic fields.' },
-            { type: 'p', text: 'This topic uses the gradient (1.9), multiple integrals (1.10) and vectors (2.1). It underlies the derivation of the heat and wave equations (Course 5), conservation laws in fluid simulation, and Maxwell’s equations.' },
+            { type: 'p', text: 'This topic uses the gradient (1.9), multiple integrals (1.10) and vectors (2.1). It underlies the derivation of the heat and wave equations (Course 3), conservation laws in fluid simulation, and Maxwell’s equations.' },
             { type: 'note', kind: 'compsci', text: 'Finite-volume solvers, used for most fluid simulation, are the divergence theorem applied to every cell of a mesh.' },
           ],
         },

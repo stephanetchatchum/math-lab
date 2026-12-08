@@ -298,7 +298,7 @@ const topic: Topic = {
           blocks: [
             { type: 'p', text: R`If {{\mathbf x_p|x p}} solves {{A\mathbf x=\mathbf b|A x equals b}} and {{A\mathbf x_n=\mathbf0|A x n equals zero}}, then {{A(\mathbf x_p+\mathbf x_n)=\mathbf b|A times x p plus x n equals b}} too. Every solution is one particular solution plus a solution of the homogeneous system {{A\mathbf x=\mathbf0|A x equals zero}}.` },
             { type: 'eq', eq: { tex: R`\mathbf x=\underbrace{\begin{pmatrix}3\\0\\1\end{pmatrix}}_{\mathbf x_p}+t\underbrace{\begin{pmatrix}-2\\1\\0\end{pmatrix}}_{\mathbf x_n}`, say: 'x equals 3, 0, 1 plus t times minus 2, 1, 0', label: 'the example’s solutions' } },
-            { type: 'p', text: 'The homogeneous solutions form the null space, studied in 2.5. The same "particular plus homogeneous" structure reappears for linear differential equations (5.2–5.3).' },
+            { type: 'p', text: 'The homogeneous solutions form the null space, studied in 2.5. The same "particular plus homogeneous" structure reappears for linear differential equations (3.2–3.3).' },
           ],
         },
         {

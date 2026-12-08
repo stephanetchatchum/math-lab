@@ -278,7 +278,7 @@ const topic: Topic = {
           blocks: [
             { type: 'p', text: R`Near {{a|a}} the tangent line is an excellent stand-in for {{f|f}} (1.2): {{f(x)\approx f(a)+f'(a)(x-a)|f of x is about f of a plus f prime of a times x minus a}}. For example {{\sqrt{4.1}\approx2+\frac{0.1}{4}=2.025|root 4.1 is about 2 plus 0.1 over 4, which is 2.025}}; the true value is 2.02485.` },
             { type: 'p', text: R`Read it as "a small change in the input causes a change {{\Delta f\approx f'(a)\,\Delta x|delta f about f prime times delta x}} in the output". That is how measurement errors propagate: a 1% error in a radius gives about a 2% error in an area, because {{A=\pi r^2|A equals pi r squared}} has {{A'/A=2/r|A prime over A equals 2 over r}}.` },
-            { type: 'note', kind: 'compsci', text: 'Linearising around an operating point is how nonlinear systems are analysed in control, stability analysis (5.5 in the ODE course) and uncertainty propagation (4.10).' },
+            { type: 'note', kind: 'compsci', text: 'Linearising around an operating point is how nonlinear systems are analysed in control, stability analysis (3.5) and uncertainty propagation (4.10).' },
           ],
         },
         {

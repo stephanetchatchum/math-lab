@@ -243,7 +243,7 @@ const topic: Topic = {
           title: 'Where this fits',
           blocks: [
             { type: 'p', text: 'The Fundamental Theorem (1.5) turns integrals into a hunt for antiderivatives. Each differentiation rule (1.3) has a reverse: the chain rule gives substitution, the product rule gives integration by parts.' },
-            { type: 'p', text: 'These techniques are used to solve differential equations (5.2), compute Fourier coefficients (7.3) and find probabilities and moments (4.2). Numerical integration (6.6) takes over when they fail.' },
+            { type: 'p', text: 'These techniques are used to solve differential equations (3.2), compute Fourier coefficients (5.3) and find probabilities and moments (4.2). Numerical integration (6.6) takes over when they fail.' },
             { type: 'note', kind: 'compsci', text: 'Computer algebra systems such as SymPy run these techniques, and stronger algorithms, automatically. Knowing them by hand helps you read, check and simplify what a CAS returns.' },
           ],
         },

@@ -246,7 +246,7 @@ const topic: Topic = {
           title: 'Where this fits',
           blocks: [
             { type: 'p', text: 'Every numerical method approximates something infinite with something finite. Series are the language for "how good is this approximation, and how fast does it improve?"' },
-            { type: 'p', text: 'This topic needs limits (1.1), derivatives (1.3) and integrals (1.5). It underpins error analysis (6.2), finite differences (6.5), ODE solvers (6.10), and Fourier series (7.3).' },
+            { type: 'p', text: 'This topic needs limits (1.1), derivatives (1.3) and integrals (1.5). It underpins error analysis (6.2), finite differences (6.5), ODE solvers (6.10), and Fourier series (5.3).' },
             { type: 'note', kind: 'compsci', text: 'When you call sin(x) or exp(x), the library evaluates a carefully chosen polynomial, a cousin of the Taylor polynomials you will meet here.' },
           ],
         },

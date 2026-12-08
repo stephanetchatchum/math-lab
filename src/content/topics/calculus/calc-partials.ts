@@ -240,7 +240,7 @@ const topic: Topic = {
           title: 'Where this fits',
           blocks: [
             { type: 'p', text: 'Almost nothing in science depends on just one variable. Temperature depends on position and time; drag depends on speed, shape and air density; a neural network’s error depends on millions of weights.' },
-            { type: 'p', text: 'This topic extends derivatives (1.2–1.3) to several inputs. It leads to the gradient and optimisation (1.9), multiple integrals (1.10), vector calculus (1.11) and every partial differential equation (5.6–5.9).' },
+            { type: 'p', text: 'This topic extends derivatives (1.2–1.3) to several inputs. It leads to the gradient and optimisation (1.9), multiple integrals (1.10), vector calculus (1.11) and every partial differential equation (3.6–3.9).' },
             { type: 'note', kind: 'compsci', text: 'A simulation of heat in a 2D plate stores temperature on a grid of (x, y) points. Partial derivatives become differences between neighbouring grid values.' },
           ],
         },

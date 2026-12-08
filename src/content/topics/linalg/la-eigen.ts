@@ -213,7 +213,7 @@ const topic: Topic = {
           title: 'Where this fits',
           blocks: [
             { type: 'p', text: 'A matrix is a transformation (2.2). Most vectors get turned, but along special directions it acts like plain multiplication by a number. Finding those directions splits a complicated map into simple independent pieces.' },
-            { type: 'p', text: 'It needs determinants (2.4) and null spaces (2.5). It drives linear ODE systems (5.4), stability of numerical methods (6.11), symmetric matrices and the SVD (2.8–2.9), and eigenvalue algorithms (6.9).' },
+            { type: 'p', text: 'It needs determinants (2.4) and null spaces (2.5). It drives linear ODE systems (3.4), stability of numerical methods (6.11), symmetric matrices and the SVD (2.8–2.9), and eigenvalue algorithms (6.9).' },
             { type: 'note', kind: 'compsci', text: 'Whether an explicit time-stepping scheme blows up is decided by the eigenvalues of its update matrix. Eigenvalues are the first diagnostic for any linear simulation.' },
           ],
         },
@@ -300,7 +300,7 @@ const topic: Topic = {
           title: 'Continuous time',
           blocks: [
             { type: 'p', text: R`For the ODE system {{\mathbf x'=A\mathbf x|x prime equals A x}}, an eigenvector gives the solution {{e^{\lambda t}\mathbf v|e to the lambda t times v}}. So the general solution is a mix of exponentials, and stability is decided by the real parts: all {{\operatorname{Re}\lambda<0|real parts negative}} means every solution decays.` },
-            { type: 'p', text: R`Complex eigenvalues {{\alpha\pm i\beta|alpha plus or minus i beta}} give oscillation at frequency {{\beta|beta}}, growing or decaying like {{e^{\alpha t}|e to the alpha t}}: springs, circuits, predator–prey cycles. Course 5 (5.4) draws these as phase portraits.` },
+            { type: 'p', text: R`Complex eigenvalues {{\alpha\pm i\beta|alpha plus or minus i beta}} give oscillation at frequency {{\beta|beta}}, growing or decaying like {{e^{\alpha t}|e to the alpha t}}: springs, circuits, predator–prey cycles. Course 3 (3.4) draws these as phase portraits.` },
           ],
         },
         {
