@@ -81,7 +81,7 @@ Resume here: **Courses 0–2 are done and pushed** (Foundations, Calculus, Linea
 - [x] `de-systems` Systems of ODEs and phase portraits
 - [x] `de-nonlinear` Nonlinear dynamics
 - [x] `de-pdeintro` Introduction to PDEs
-- [ ] `de-heat` The heat equation
+- [x] `de-heat` The heat equation
 - [ ] `de-wave` The wave equation
 - [ ] `de-laplace` Laplace and Poisson equations
 
