@@ -83,7 +83,7 @@ Resume here: **Courses 0–2 are done and pushed** (Foundations, Calculus, Linea
 - [x] `de-pdeintro` Introduction to PDEs
 - [x] `de-heat` The heat equation
 - [x] `de-wave` The wave equation
-- [ ] `de-laplace` Laplace and Poisson equations
+- [x] `de-laplace` Laplace and Poisson equations
 
 ### 4. Probability and statistics
 - [ ] `ps-basics` Probability basics
