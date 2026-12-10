@@ -86,7 +86,7 @@ Resume here: **Courses 0–3 are done and pushed** (Foundations, Calculus, Linea
 - [x] `de-laplace` Laplace and Poisson equations
 
 ### 4. Probability and statistics
-- [ ] `ps-basics` Probability basics
+- [x] `ps-basics` Probability basics
 - [ ] `ps-rv` Random variables and distributions
 - [ ] `ps-distributions` Key distributions
 - [ ] `ps-joint` Joint distributions and correlation
