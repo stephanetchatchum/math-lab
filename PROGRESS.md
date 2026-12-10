@@ -98,7 +98,7 @@ Resume here: **Courses 0–4 are done and pushed** (Foundations, Calculus, Linea
 - [x] `ps-errors` Uncertainty and error propagation
 
 ### 5. Complex numbers and Fourier analysis
-- [ ] `fo-complex` Complex numbers
+- [x] `fo-complex` Complex numbers
 - [ ] `fo-phasors` Complex exponentials and phasors
 - [ ] `fo-series` Fourier series
 - [ ] `fo-transform` The Fourier transform
