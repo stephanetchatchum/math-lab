@@ -93,7 +93,7 @@ Resume here: **Courses 0–3 are done and pushed** (Foundations, Calculus, Linea
 - [x] `ps-clt` Law of large numbers and the CLT
 - [x] `ps-estimation` Estimation and confidence intervals
 - [x] `ps-testing` Hypothesis testing and p-values
-- [ ] `ps-regression` Regression and model fitting
+- [x] `ps-regression` Regression and model fitting
 - [ ] `ps-bayes` Bayesian inference
 - [ ] `ps-errors` Uncertainty and error propagation
 
