@@ -87,7 +87,7 @@ Resume here: **Courses 0–3 are done and pushed** (Foundations, Calculus, Linea
 
 ### 4. Probability and statistics
 - [x] `ps-basics` Probability basics
-- [ ] `ps-rv` Random variables and distributions
+- [x] `ps-rv` Random variables and distributions
 - [ ] `ps-distributions` Key distributions
 - [ ] `ps-joint` Joint distributions and correlation
 - [ ] `ps-clt` Law of large numbers and the CLT
