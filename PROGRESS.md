@@ -100,7 +100,7 @@ Resume here: **Courses 0–4 are done and pushed** (Foundations, Calculus, Linea
 ### 5. Complex numbers and Fourier analysis
 - [x] `fo-complex` Complex numbers
 - [x] `fo-phasors` Complex exponentials and phasors
-- [ ] `fo-series` Fourier series
+- [x] `fo-series` Fourier series
 - [ ] `fo-transform` The Fourier transform
 - [ ] `fo-dft` The DFT and the FFT
 
