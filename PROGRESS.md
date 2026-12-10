@@ -94,7 +94,7 @@ Resume here: **Courses 0–3 are done and pushed** (Foundations, Calculus, Linea
 - [x] `ps-estimation` Estimation and confidence intervals
 - [x] `ps-testing` Hypothesis testing and p-values
 - [x] `ps-regression` Regression and model fitting
-- [ ] `ps-bayes` Bayesian inference
+- [x] `ps-bayes` Bayesian inference
 - [ ] `ps-errors` Uncertainty and error propagation
 
 ### 5. Complex numbers and Fourier analysis
