@@ -102,7 +102,7 @@ Resume here: **Courses 0–4 are done and pushed** (Foundations, Calculus, Linea
 - [x] `fo-phasors` Complex exponentials and phasors
 - [x] `fo-series` Fourier series
 - [x] `fo-transform` The Fourier transform
-- [ ] `fo-dft` The DFT and the FFT
+- [x] `fo-dft` The DFT and the FFT
 
 ### 6. Numerical methods
 - [ ] `nm-float` Floating-point arithmetic
