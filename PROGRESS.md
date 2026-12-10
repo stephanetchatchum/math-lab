@@ -1,6 +1,6 @@
 # Progress
 
-Resume here: **Courses 0–3 are done and pushed** (Foundations, Calculus, Linear algebra, Differential equations). Next is **Course 4** (Probability and statistics), then Course 5; build a whole course per run. Write each topic in `src/content/topics/<course>/`, following the existing topics. For each topic run `scripts/check-topic.sh <id>` (fixes raw strings, type-checks, runs verify, builds, runs that topic's browser tests and captures its frames into `screenshots/frames/`); look at a few frames with `python3 scripts/montage.py out.png <frames…>`, then commit and push. Helpers: `src/content/lib.ts` (scenes, `sayNum`/`texNum` for small numbers), `src/content/linalg.ts` (grids, matrix TeX, rref, small SVD), `src/content/ode.ts` (RK4 paths and systems, slope and phase fields), 3D scenes via `view3d` (see `calc-partials`), 2D level curves via the `contour` item, pixel images via stroke-less rects (see `la-svd`). Cross-references use the topic numbers in `curriculum.ts`.
+Resume here: **Courses 0–4 are done and pushed** (Foundations, Calculus, Linear algebra, Differential equations, Probability and statistics). Next is **Course 5** (Complex numbers and Fourier analysis), then Course 6; build a whole course per run. Write each topic in `src/content/topics/<course>/`, following the existing topics. For each topic run `scripts/check-topic.sh <id>` (fixes raw strings, type-checks, runs verify, builds, runs that topic's browser tests and captures its frames into `screenshots/frames/`); look at a few frames with `python3 scripts/montage.py out.png <frames…>`, then commit and push. Helpers: `src/content/lib.ts` (scenes, `sayNum`/`texNum` for small numbers), `src/content/linalg.ts` (grids, matrix TeX, rref, small SVD), `src/content/ode.ts` (RK4 paths and systems, slope and phase fields), `src/content/prob.ts` (seeded RNG, normal/t/beta/binomial/Poisson functions, histograms), 3D scenes via `view3d` (see `calc-partials`), 2D level curves via the `contour` item, pixel images via stroke-less rects (see `la-svd`). Cross-references use the topic numbers in `curriculum.ts`. The full browser suite now takes about 12 minutes: run it in the background (`npx playwright test > /tmp/e2e.log`) or in shards (`--shard=1/2` took 9.8 min at 46 topics, so use 3 shards from Course 5 on).
 
 ## Milestones
 
@@ -8,7 +8,7 @@ Resume here: **Courses 0–3 are done and pushed** (Foundations, Calculus, Linea
 - [x] 2. Course 0 Foundations (6 topics, pushed 2026-11-23)
 - [x] 3. Course 1 Calculus (11 topics, pushed 2026-12-07)
 - [x] 4. Courses 2–3 (Linear algebra 10 topics, pushed 2026-12-08; Differential equations 9 topics, pushed 2026-12-09)
-- [ ] 5. Courses 4–5
+- [ ] 5. Courses 4–5 (Course 4 Probability done, 10 topics, pushed 2026-12-10)
 - [ ] 6. Course 6 Numerical methods
 - [ ] 7. Course 7 Physics (two halves)
 - [ ] 8. Courses 8–9
