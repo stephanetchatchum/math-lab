@@ -91,7 +91,7 @@ Resume here: **Courses 0–3 are done and pushed** (Foundations, Calculus, Linea
 - [x] `ps-distributions` Key distributions
 - [x] `ps-joint` Joint distributions and correlation
 - [x] `ps-clt` Law of large numbers and the CLT
-- [ ] `ps-estimation` Estimation and confidence intervals
+- [x] `ps-estimation` Estimation and confidence intervals
 - [ ] `ps-testing` Hypothesis testing and p-values
 - [ ] `ps-regression` Regression and model fitting
 - [ ] `ps-bayes` Bayesian inference

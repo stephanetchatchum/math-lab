@@ -98,3 +98,18 @@ export function pmfBars(p: (k: number) => number, k0: number, k1: number, role: 
 }
 /** A running list of points (i, value) for i = 1..n. */
 export const runningMean = (xs: number[]): Pt[] => { let s = 0; return xs.map((x, i) => { s += x; return [i + 1, s / (i + 1)] as Pt; }); };
+
+/** Student t CDF by Simpson integration of the density (adequate for teaching visuals). */
+export function tCdf(x: number, nu: number): number {
+  const a = Math.abs(x), n = 400, h = a / n;
+  let s = tPdf(0, nu) + tPdf(a, nu);
+  for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * tPdf(i * h, nu);
+  const half = (s * h) / 3;
+  return x >= 0 ? 0.5 + half : 0.5 - half;
+}
+/** Student t quantile by bisection. */
+export function tInv(p: number, nu: number): number {
+  let lo = -50, hi = 50;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (tCdf(m, nu) < p) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
