@@ -31,9 +31,27 @@ export interface Settings {
   reducedMotion: 'system' | 'on' | 'off';
 }
 
+/** One attempt at a skill exercise (diagnostic, practice, or judged by the AI teacher). */
+export interface SkillAttempt {
+  date: string; // YYYY-MM-DD
+  ok: boolean;
+  src: 'diag' | 'practice' | 'ai';
+}
+export interface SkillRecord {
+  attempts: SkillAttempt[]; // most recent last, capped
+  reviewDue?: string; // set once mastered: when to check it again
+  reviewStage?: number;
+}
+export interface DiagnosticRecord {
+  date: string;
+  items: { skill: string; ok: boolean; input: string; expected: string }[];
+}
+
 export interface ProgressData {
   version: 1;
   topics: Record<string, TopicProgress>;
+  skills: Record<string, SkillRecord>;
+  diagnostics: Record<string, DiagnosticRecord>; // keyed by course or topic id
   review: Record<string, ReviewItem>;
   solved: Record<string, string>; // problem id → ISO date first solved
   activity: string[]; // YYYY-MM-DD days with activity (for streak)
@@ -53,7 +71,7 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export function emptyProgress(): ProgressData {
-  return { version: 1, topics: {}, review: {}, solved: {}, activity: [], settings: { ...DEFAULT_SETTINGS }, updatedAt: new Date().toISOString() };
+  return { version: 1, topics: {}, skills: {}, diagnostics: {}, review: {}, solved: {}, activity: [], settings: { ...DEFAULT_SETTINGS }, updatedAt: new Date().toISOString() };
 }
 
 export interface ProgressStore {
@@ -91,6 +109,8 @@ export function migrate(x: unknown): ProgressData {
   return {
     version: 1,
     topics: d.topics ?? {},
+    skills: d.skills ?? {},
+    diagnostics: d.diagnostics ?? {},
     review: d.review ?? {},
     solved: d.solved ?? {},
     activity: d.activity ?? [],

@@ -503,6 +503,8 @@ async function main() {
     ok(r.ok, `${c.where}: lesson code raises ${r.error}`);
   }
 
+  await practice(py);
+
   // sanity: the browser's expression checker handles what we ship
   ok(Math.abs(evalConst('2/3') - 2 / 3) < 1e-15, 'expr: evalConst broken');
 
@@ -513,6 +515,86 @@ async function main() {
     process.exit(1);
   }
   console.log(`\n✓ verify passed: ${checks} checks across ${topics.length} topic(s) in ${secs} s`);
+}
+
+// ------------------------------------------------------------------ practice skills
+
+async function practice(py: Py) {
+  const { SKILLS } = await import('../src/practice/index');
+  const { makeRand } = await import('../src/practice/rand');
+  const { checkAnswer } = await import('../src/engine/checker');
+  const topicIds = new Set(ALL_TOPIC_META.map((t) => t.id));
+  const ids = new Set<string>();
+  console.log(`• practice: ${SKILLS.length} skills`);
+  for (const sk of SKILLS) {
+    const W = `practice ${sk.id}`;
+    ok(!ids.has(sk.id), `${W}: duplicate skill id`);
+    ids.add(sk.id);
+    ok(topicIds.has(sk.topic) && sk.id.startsWith(sk.topic + '.'), `${W}: topic “${sk.topic}” unknown or id not prefixed by it`);
+    sk.prereqs?.forEach((p) => ok(SKILLS.some((x) => x.id === p), `${W}: prerequisite ${p} is not a skill`));
+    const prompts = new Set<string>();
+    for (let seed = 1; seed <= 12; seed++) {
+      const w = `${W} seed ${seed}`;
+      let ex;
+      try {
+        ex = sk.gen(makeRand(seed));
+      } catch (e) {
+        fails.push(`${w}: generator threw ${(e as Error).message}`);
+        continue;
+      }
+      prompts.add(ex.prompt);
+      rich(ex.prompt, `${w} prompt`, GLOSS);
+      rich(ex.hint, `${w} hint`, GLOSS);
+      if (ex.expectedTex) tex(ex.expectedTex, `${w} expected`);
+      ok(ex.solution.length > 0, `${w}: no worked solution`);
+      ex.solution.forEach((l, i) => {
+        tex(l.tex, `${w} solution ${i + 1}`);
+        say(l.say, `${w} solution ${i + 1}`);
+        ok(l.why.trim(), `${w} solution ${i + 1}: missing why`);
+      });
+      const a = ex.answer;
+      const v = await checkAnswer(a, a.kind === 'mc' ? Number(ex.typed) : ex.typed);
+      ok(v.ok, `${w}: the typed correct answer “${ex.typed}” is rejected (${v.message})`);
+      for (const mk of ex.mistakes ?? []) {
+        rich(mk.say, `${w} mistake`, GLOSS);
+        if (mk.skill) ok(SKILLS.some((x) => x.id === mk.skill), `${w}: mistake points to unknown skill ${mk.skill}`);
+        const input = a.kind === 'mc' ? mk.option : mk.expr ?? (mk.value !== undefined ? String(mk.value) : undefined);
+        if (input === undefined) { fails.push(`${w}: mistake without expr/value/option`); continue; }
+        const mv = await checkAnswer(a, input as string | number);
+        ok(!mv.ok, `${w}: listed mistake “${input}” is accepted as correct`);
+      }
+      if (a.kind === 'mc') {
+        a.options.forEach((o, i) => rich(o, `${w} option ${i + 1}`, GLOSS));
+        ok(new Set(a.options).size === a.options.length && a.options.length >= 2, `${w}: options must be ≥ 2 and distinct`);
+      } else if (a.kind === 'numeric') {
+        if (!ok(ex.truth, `${w}: numeric exercise needs a truth`)) continue;
+        let tr = NaN;
+        try {
+          tr = Number(py.exec(`mathlab_float(${JSON.stringify(ex.truth)})`));
+        } catch (e) {
+          fails.push(`${w}: sympy can't evaluate truth ${ex.truth}: ${String((e as Error).message).split('\n').slice(-2).join(' ')}`);
+          continue;
+        }
+        const tol = Math.max(a.absTol ?? 1e-9, (a.relTol ?? 1e-6) * Math.abs(a.value));
+        ok(Math.abs(tr - a.value) <= tol, `${w}: answer ${a.value} ≠ truth ${ex.truth} = ${tr}`);
+      } else if (a.kind === 'expr') {
+        if (!ok(ex.truth, `${w}: expression exercise needs a truth`)) continue;
+        try {
+          parseExpr(a.expr, a.vars);
+          checks++;
+        } catch (e) {
+          fails.push(`${w}: answer “${a.expr}” does not parse: ${(e as Error).message}`);
+        }
+        const pyExpr = a.expr.replace(/\^/g, '**').replace(/\bln\(/g, 'log(').replace(/\be\*\*/g, 'E**');
+        try {
+          ok(py.exec(`mathlab_same(${JSON.stringify(pyExpr)}, ${JSON.stringify(ex.truth)}, ${JSON.stringify(a.vars)})`) === true, `${w}: answer ${a.expr} ≠ truth ${ex.truth}`);
+        } catch (e) {
+          fails.push(`${w}: sympy error comparing ${a.expr} with ${ex.truth}: ${String((e as Error).message).split('\n').slice(-2).join(' ')}`);
+        }
+      }
+    }
+    ok(prompts.size >= 3 || sk.id.endsWith('.choose') || sk.id.endsWith('.rearrange') || sk.id.endsWith('.dimensions') || sk.id.endsWith('.contrapositive') || sk.id.endsWith('.negation'), `${W}: only ${prompts.size} different exercises in 12 seeds`);
+  }
 }
 
 main().catch((e) => {
