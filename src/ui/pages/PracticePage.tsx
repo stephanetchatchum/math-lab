@@ -78,7 +78,7 @@ export default function PracticePage() {
         );
       })}
       <p className="faint small">
-        Practice is available for {PRACTICE_COURSES.map((c) => c.title).join(' and ')} so far; the other courses follow. Lessons for a skill’s topic are linked from
+        Practice is available for {PRACTICE_COURSES.map((c) => c.title).join(', ').replace(/, ([^,]*)$/, ' and $1')} so far; the other courses follow. Lessons for a skill’s topic are linked from
         each exercise ({Object.keys(META_BY_ID).length} topics in total).
       </p>
     </div>

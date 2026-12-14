@@ -1,6 +1,6 @@
 # Progress
 
-Resume here: **Courses 0–5 are done and pushed** (Foundations, Calculus, Linear algebra, Differential equations, Probability and statistics, Complex numbers and Fourier analysis). Next is **Course 6** (Numerical methods, 16 topics), then Course 7; build a whole course per run. Write each topic in `src/content/topics/<course>/`, following the existing topics. For each topic run `scripts/check-topic.sh <id>` (fixes raw strings, type-checks, runs verify, builds, runs that topic's browser tests and captures its frames into `screenshots/frames/`); look at a few frames with `python3 scripts/montage.py out.png <frames…>`, then commit and push. Helpers: `src/content/lib.ts` (scenes, `sayNum`/`texNum` for small numbers), `src/content/linalg.ts` (grids, matrix TeX, rref, small SVD), `src/content/ode.ts` (RK4 paths and systems, slope and phase fields), `src/content/prob.ts` (seeded RNG, normal/t/beta/binomial/Poisson functions, histograms), `src/content/complex.ts` (complex arithmetic, small DFT), 3D scenes via `view3d` (see `calc-partials`), 2D level curves via the `contour` item, pixel images via stroke-less rects (see `la-svd`). Cross-references use the topic numbers in `curriculum.ts`. The full browser suite now takes about 12 minutes: run it in the background (`npx playwright test > /tmp/e2e.log`) then poll the log; sharding does not help because most tests are in one file (`all-topics.spec.ts`). It took 13.8 min at 51 topics.
+Resume here: **Courses 0–5 are done and pushed, each with practice skills** (see Practice section below) (Foundations, Calculus, Linear algebra, Differential equations, Probability and statistics, Complex numbers and Fourier analysis). Next is **Course 6** (Numerical methods, 16 topics), then Course 7; build a whole course per run. Write each topic in `src/content/topics/<course>/`, following the existing topics. For each topic run `scripts/check-topic.sh <id>` (fixes raw strings, type-checks, runs verify, builds, runs that topic's browser tests and captures its frames into `screenshots/frames/`); look at a few frames with `python3 scripts/montage.py out.png <frames…>`, then commit and push. Helpers: `src/content/lib.ts` (scenes, `sayNum`/`texNum` for small numbers), `src/content/linalg.ts` (grids, matrix TeX, rref, small SVD), `src/content/ode.ts` (RK4 paths and systems, slope and phase fields), `src/content/prob.ts` (seeded RNG, normal/t/beta/binomial/Poisson functions, histograms), `src/content/complex.ts` (complex arithmetic, small DFT), 3D scenes via `view3d` (see `calc-partials`), 2D level curves via the `contour` item, pixel images via stroke-less rects (see `la-svd`). Cross-references use the topic numbers in `curriculum.ts`. The full browser suite now takes about 12 minutes: run it in the background (`npx playwright test > /tmp/e2e.log`) then poll the log; sharding does not help because most tests are in one file (`all-topics.spec.ts`). It took 13.8 min at 51 topics.
 
 ## Milestones
 
@@ -9,7 +9,8 @@ Resume here: **Courses 0–5 are done and pushed** (Foundations, Calculus, Linea
 - [x] 3. Course 1 Calculus (11 topics, pushed 2026-12-07)
 - [x] 4. Courses 2–3 (Linear algebra 10 topics, pushed 2026-12-08; Differential equations 9 topics, pushed 2026-12-09)
 - [x] 5. Courses 4–5 (Probability 10 topics, pushed 2026-12-10; Fourier 5 topics, pushed 2026-12-11)
-- [ ] 6. Course 6 Numerical methods
+- [x] 5b. Practice section (Learn | Practice switch; diagnostics, per-skill mastery, adaptive path, AI teacher) with 181 skills for Courses 0–5, pushed 2026-12-14
+- [ ] 6. Course 6 Numerical methods (paused 2026-12-12 for the practice section; resume next)
 - [ ] 7. Course 7 Physics (two halves)
 - [ ] 8. Courses 8–9
 - [ ] 9. Course 10 Machine learning (added 2026-11-23 at your request)
@@ -32,6 +33,16 @@ Resume here: **Courses 0–5 are done and pushed** (Foundations, Calculus, Linea
 - [ ] 3D projection component (with Calculus 1.8)
 - [ ] Supabase store (deferred by agreement)
 - [ ] Before Course 10: add `scikit-learn` to `PY_PACKAGES` in `src/py/version.ts` (Pyodide ships it; PyTorch/JAX are not available in the browser)
+
+## Practice section
+
+- Two sections in one site: **Learn** (the lessons, unchanged) and **Practice** (`/practice`).
+- Skills live in `src/practice/skills/<course>.ts` (ids `<topic>.<name>`, a seeded generator `gen(r)` returning an exercise with a sympy `truth`, typed answer, hint, worked lines and targeted mistakes). Register each file in `SKILLS` in `src/practice/index.ts`.
+- Counts: Foundations 25, Calculus 45, Linear algebra 34, ODEs 27, Probability 32, Fourier 18.
+- `npm run verify` checks every skill on seeds 1–12 (TeX renders, typed answer accepted, mistakes rejected, value equals the sympy truth, at least 3 distinct prompts).
+- Mastery: `src/engine/mastery.ts` (recency-weighted accuracy; mastered = estimate ≥ 0.7, ≥ 3 attempts, last two right; review at 3/7/21/60 days). Path order: weak, shaky, due review, new; skills behind a tested, unmastered prerequisite wait.
+- AI teacher: `src/engine/ai.ts`, set in Settings (Gemini key online or Ollama locally). The key is stored apart from progress and never exported.
+- **When adding a new course, add its practice skills file too.**
 
 ## Notes for the next session
 
