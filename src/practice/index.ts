@@ -6,8 +6,9 @@ import { calculusSkills } from './skills/calculus';
 import { linalgSkills } from './skills/linalg';
 import { odeSkills } from './skills/odes';
 import { probSkills } from './skills/prob';
+import { fourierSkills } from './skills/fourier';
 
-export const SKILLS: Skill[] = [...foundationsSkills, ...calculusSkills, ...linalgSkills, ...odeSkills, ...probSkills];
+export const SKILLS: Skill[] = [...foundationsSkills, ...calculusSkills, ...linalgSkills, ...odeSkills, ...probSkills, ...fourierSkills];
 export const SKILL_BY_ID = new Map(SKILLS.map((s) => [s.id, s]));
 
 /** Skills of a topic, in teaching order. */
