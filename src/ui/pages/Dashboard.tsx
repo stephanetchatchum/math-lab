@@ -40,6 +40,11 @@ export function Dashboard() {
           </Link>
         </div>
       </div>
+      <Link to="/practice" className="card continue practice-cta" data-testid="practice-cta">
+        <span className="faint">{Object.keys(data.diagnostics ?? {}).length ? 'Your practice path' : 'Not sure where to start? Find your gaps first.'}</span>
+        <b className="display">{Object.keys(data.diagnostics ?? {}).length ? 'Continue practising' : 'Take a diagnostic'}</b>
+        <span className="btn primary">Practice →</span>
+      </Link>
       {nextId && (
         <Link to={`/topic/${nextId}`} className="card continue" data-testid="continue">
           <span className="faint">{hasStarted(data.topics[nextId]) ? 'Continue where you left off' : 'Start here'}</span>

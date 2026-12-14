@@ -5,6 +5,7 @@ import { python } from '../../py/client';
 import { useProgress } from '../state';
 import { useReader } from '../reader/ReaderProvider';
 import { ROLES, QUANTITIES } from '../../content/quantities';
+import { AiSettingsCard } from '../practice/AiSettingsCard';
 
 export default function SettingsPage() {
   const { data, update, replace, store } = useProgress();
@@ -87,6 +88,8 @@ export default function SettingsPage() {
           ))}
         </div>
       </section>
+
+      <AiSettingsCard />
 
       <section className="card">
         <h2>Listening</h2>

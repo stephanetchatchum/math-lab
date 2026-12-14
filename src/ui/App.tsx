@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { offlineState, onOfflineChange } from '../offline/sw';
 import { useProgress } from './state';
 import { ReaderBar } from './reader/ReaderBar';
@@ -15,6 +15,10 @@ const FormulasPage = lazy(() => import('./pages/FormulasPage'));
 const GlossaryPage = lazy(() => import('./pages/GlossaryPage'));
 const MapPage = lazy(() => import('./pages/MapPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const PracticePage = lazy(() => import('./pages/PracticePage'));
+const DiagnosticPage = lazy(() => import('./pages/DiagnosticPage'));
+const ReportPage = lazy(() => import('./pages/ReportPage'));
+const PracticeSession = lazy(() => import('./pages/PracticeSession'));
 
 /** Applies theme, text size, focus and motion settings to <html>. */
 function useAppearance() {
@@ -43,6 +47,25 @@ function OfflinePill() {
   );
 }
 
+/** The two sections of the site: Learn (lessons) and Practice (exercise-first). */
+function ModeSwitch() {
+  const { pathname } = useLocation();
+  const practice = pathname.startsWith('/practice');
+  const learn = !practice && (pathname === '/' || pathname.startsWith('/topic'));
+  return (
+    <div className="mode-switch" role="group" aria-label="Section">
+      <Link to="/" className={`nav${learn ? ' active' : ''}`} aria-current={learn ? 'page' : undefined} data-testid="mode-learn">
+        <Icon name="map" />
+        <span>Learn</span>
+      </Link>
+      <Link to="/practice" className={`nav${practice ? ' active' : ''}`} aria-current={practice ? 'page' : undefined} data-testid="mode-practice">
+        <Icon name="target" />
+        <span>Practice</span>
+      </Link>
+    </div>
+  );
+}
+
 function Rail() {
   const nav = (to: string, icon: Parameters<typeof Icon>[0]['name'], label: string, end = false) => (
     <NavLink to={to} end={end} className={({ isActive }) => `nav${isActive ? ' active' : ''}`}>
@@ -55,7 +78,7 @@ function Rail() {
       <NavLink to="/" className="logo" aria-label="Math Lab home">
         ∂x
       </NavLink>
-      {nav('/', 'map', 'Learn', true)}
+      <ModeSwitch />
       {nav('/map', 'graph', 'Prereqs')}
       {nav('/review', 'review', 'Review')}
       {nav('/compare', 'compare', 'Compare')}
@@ -91,6 +114,10 @@ function Shell() {
             <Route path="/topic/:id" element={<TopicPage />} />
             <Route path="/topic/:id/:step" element={<TopicPage />} />
             <Route path="/review" element={<ReviewPage />} />
+            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/practice/diagnostic/:scope" element={<DiagnosticPage />} />
+            <Route path="/practice/report/:scope" element={<ReportPage />} />
+            <Route path="/practice/go/:scope" element={<PracticeSession />} />
             <Route path="/compare" element={<ComparePage />} />
             <Route path="/compare/:course" element={<ComparePage />} />
             <Route path="/formulas" element={<FormulasPage />} />
