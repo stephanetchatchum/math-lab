@@ -4,8 +4,9 @@ import type { Skill } from './types';
 import { foundationsSkills } from './skills/foundations';
 import { calculusSkills } from './skills/calculus';
 import { linalgSkills } from './skills/linalg';
+import { odeSkills } from './skills/odes';
 
-export const SKILLS: Skill[] = [...foundationsSkills, ...calculusSkills, ...linalgSkills];
+export const SKILLS: Skill[] = [...foundationsSkills, ...calculusSkills, ...linalgSkills, ...odeSkills];
 export const SKILL_BY_ID = new Map(SKILLS.map((s) => [s.id, s]));
 
 /** Skills of a topic, in teaching order. */
